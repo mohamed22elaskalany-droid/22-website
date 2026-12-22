@@ -35,7 +35,7 @@ function header() {
 function footer() {
   const c = DATA.company.contact;
   document.getElementById("site-footer").innerHTML =
-    `<img class="foot-logo" src="images/logo.png" alt="Twenty Two Media House" width="70" height="91"><span>© ${new Date().getFullYear()} ${esc(ui("rights"))} · ${esc(t(DATA.company.city))}</span>`;
+    `<img class="foot-logo" src="images/logo.png" alt="Twenty Two Media House" width="70" height="91"><span>© ${new Date().getFullYear()} ${esc(ui("rights"))} · ${esc(t(DATA.company.city))} · <a href="mailto:${esc(c.email)}" dir="ltr">${esc(c.email)}</a></span>`;
   document.body.insertAdjacentHTML("beforeend", `
     <a class="wa-float" href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">
       <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
@@ -59,6 +59,7 @@ function fillStatic() {
   document.querySelectorAll("[data-field]").forEach((el) => (el.textContent = fields[el.dataset.field] ?? ""));
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = ui(el.dataset.i18n)));
   document.querySelectorAll("[data-wa]").forEach((a) => { a.href = `https://wa.me/${c.contact.whatsapp}`; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-mail]").forEach((a) => { a.href = `mailto:${c.contact.email}`; a.textContent = c.contact.email; });
   const h1 = document.querySelector("[data-hero-1]");
   if (h1) {
     h1.textContent = LANG === "ar" ? "تونتي تو" : "Twenty Two";
