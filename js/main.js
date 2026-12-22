@@ -3,6 +3,11 @@
 
 const LANG = document.documentElement.lang === "ar" ? "ar" : "en";
 const PAGE = document.documentElement.dataset.page;
+// The Arabic version (?lang=ar) is its own page for Google, so point its canonical link at itself.
+if (new URLSearchParams(location.search).get("lang") === "ar") {
+  const c = document.querySelector('link[rel="canonical"]');
+  if (c) c.href = c.href.split("?")[0] + "?lang=ar";
+}
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // A text value is either a plain string or { en, ar }.
 const t = (v) => (v && typeof v === "object" ? v[LANG] ?? v.en : v ?? "");

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://22media-house.com/sitemap.xml
