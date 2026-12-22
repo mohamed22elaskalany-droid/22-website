@@ -87,8 +87,69 @@ function card(p, withSummary) {
     </button>`;
 }
 
+// ---------- moving film strips in the hero ----------
+function film(ps) {
+  const pick = (start) => ps.filter((_, i) => i % 2 === start).slice(0, 12);
+  const frame = (p) => `<button class="frame" ${p.youtube ? `data-video="${esc(p.youtube)}"` : `data-file="${esc(p.video)}"`}${p.vertical ? " data-vertical" : ""} data-title="${esc(t(p.title))}" tabindex="-1"><img src="${esc(thumb(p))}" alt="" loading="lazy"></button>`;
+  [["reel-a", pick(0)], ["reel-b", pick(1)]].forEach(([id, list]) => {
+    const html = list.map(frame).join("");
+    document.getElementById(id).innerHTML = html + html; // doubled so the loop is seamless
+  });
+}
+
+// ---------- camera iris that closes and opens in the contact section ----------
+function iris() {
+  const svg = document.getElementById("iris"); if (!svg) return;
+  const N = 8, R = 100, NS = "http://www.w3.org/2000/svg";
+  svg.innerHTML = `<defs><clipPath id="iris-clip"><circle r="${R}"/></clipPath>
+    <radialGradient id="blade" cx="0" cy="0" r="1"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#101010"/></radialGradient></defs>
+    <g clip-path="url(#iris-clip)" id="blades"></g>
+    <circle r="${R}" fill="none" stroke="#3a3a3a" stroke-width="6"/>
+    <circle r="${R + 6}" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".6"/>`;
+  const g = svg.querySelector("#blades");
+  const blades = Array.from({ length: N }, () => g.appendChild(document.createElementNS(NS, "polygon")));
+  blades.forEach((b) => { b.setAttribute("fill", "url(#blade)"); b.setAttribute("stroke", "#4a4a4a"); b.setAttribute("stroke-width", "1"); });
+  // d = distance of each blade edge from the centre: 0 closed, R*0.62 open
+  const draw = (d, spin) => {
+    const pt = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+    const step = (2 * Math.PI) / N, half = step / 2, far = R * 3;
+    const vr = d / Math.cos(half); // centre to a corner of the opening
+    blades.forEach((b, i) => {
+      const a = i * step + spin;
+      const [vx, vy] = pt(a - half, vr); // corner where this blade starts
+      const dx = -Math.sin(a), dy = Math.cos(a); // along the blade edge
+      const nx = Math.cos(a), ny = Math.sin(a); // outward
+      const P = [[vx, vy], [vx + dx * far, vy + dy * far], [vx + dx * far + nx * far, vy + dy * far + ny * far], [vx + nx * far, vy + ny * far]];
+      b.setAttribute("points", P.map((p) => p.map((n) => n.toFixed(2)).join(",")).join(" "));
+    });
+  };
+  const OPEN = R * 0.62;
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  draw(reduce ? OPEN : 0, 0);
+  if (reduce) return;
+  // one "shot": closed -> open on entering view, then a shutter click every few seconds
+  const animate = (from, to, ms) => new Promise((res) => {
+    const t0 = performance.now();
+    const f = (now) => { const k = Math.min(1, (now - t0) / ms), e = ease(k), d = from + (to - from) * e;
+      draw(d, (1 - d / OPEN) * 0.9); k < 1 ? requestAnimationFrame(f) : res(); };
+    requestAnimationFrame(f);
+  });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let running = false, visibleNow = false;
+  const loop = async () => {
+    if (running) return; running = true;
+    await animate(0, OPEN, 1400);
+    while (visibleNow) { await wait(3200); if (!visibleNow) break; await animate(OPEN, 0, 380); await wait(120); await animate(0, OPEN, 700); }
+    await animate(OPEN, 0, 10); running = false;
+  };
+  new IntersectionObserver(([e]) => { visibleNow = e.isIntersecting; if (visibleNow) loop(); }, { threshold: 0.5 }).observe(svg);
+}
+
 function home() {
   const ps = visible();
+  film(ps);
+  iris();
   document.getElementById("featured-list").innerHTML = ps.filter((p) => p.featured).map((p) => card(p, true)).join("");
   // one project from each category, so the home page shows the range of work
   const latest = DATA.categories.map((c) => ps.find((p) => !p.featured && p.category === c.id)).filter(Boolean).slice(0, 6);
