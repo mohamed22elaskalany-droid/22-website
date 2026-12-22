@@ -1,0 +1,203 @@
+// Renders every page from data/site.json, in English or Arabic.
+// To add a project or a photo session, edit data/site.json only.
+
+const LANG = document.documentElement.lang === "ar" ? "ar" : "en";
+const PAGE = document.documentElement.dataset.page;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// A text value is either a plain string or { en, ar }.
+const t = (v) => (v && typeof v === "object" ? v[LANG] ?? v.en : v ?? "");
+
+let DATA, UI;
+const ui = (k) => t(UI[k]);
+
+function header() {
+  const here = (p) => (PAGE === p ? ' aria-current="page"' : "");
+  const other = LANG === "ar" ? "en" : "ar";
+  document.getElementById("site-header").innerHTML = `
+    <a class="brand" href="index.html"><span class="brand-num">22</span> Media House</a>
+    <div class="nav-right">
+      <nav class="links" id="nav-links">
+        <a href="work.html"${here("work")}>${esc(ui("work"))}</a>
+        <a href="gallery.html"${here("gallery")}>${esc(ui("gallery"))}</a>
+        <a href="index.html#services">${esc(ui("services"))}</a>
+        <a href="index.html#about">${esc(ui("about"))}</a>
+        <a href="index.html#contact" class="btn btn-small">${esc(ui("letsTalk"))}</a>
+      </nav>
+      <a class="lang" href="?lang=${other}" lang="${other}" title="${esc(ui("langSwitchLabel"))}" aria-label="${esc(ui("langSwitchLabel"))}">${esc(ui("langSwitch"))}</a>
+      <button class="menu-btn" aria-label="${esc(ui("menu"))}" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </div>`;
+  const btn = document.querySelector(".menu-btn");
+  const links = document.getElementById("nav-links");
+  btn.addEventListener("click", () => btn.setAttribute("aria-expanded", links.classList.toggle("open")));
+  links.addEventListener("click", (e) => { if (e.target.closest("a")) links.classList.remove("open"); });
+}
+
+function footer() {
+  const c = DATA.company.contact;
+  document.getElementById("site-footer").innerHTML =
+    `<span>© ${new Date().getFullYear()} ${esc(ui("rights"))} · ${esc(t(DATA.company.city))}</span>`;
+  document.body.insertAdjacentHTML("beforeend", `
+    <a class="wa-float" href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+    </a>
+    <dialog id="player">
+      <button class="close" aria-label="${esc(ui("close"))}">×</button>
+      <div class="ratio"><iframe id="player-frame" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><video id="player-video" controls playsinline preload="metadata"></video></div>
+      <p id="player-title"></p>
+    </dialog>
+    <dialog id="lightbox">
+      <button class="close" aria-label="${esc(ui("close"))}">×</button>
+      <img id="lightbox-img" alt="">
+      <button class="lb-nav lb-prev" aria-label="${esc(ui("prev"))}">‹</button>
+      <button class="lb-nav lb-next" aria-label="${esc(ui("next"))}">›</button>
+    </dialog>`);
+}
+
+function fillStatic() {
+  const c = DATA.company;
+  const fields = { tagline: t(c.tagline), description: t(c.description), story: t(c.story), why: t(c.why), frame: t(c.frame), whatsappDisplay: c.contact.whatsappDisplay };
+  document.querySelectorAll("[data-field]").forEach((el) => (el.textContent = fields[el.dataset.field] ?? ""));
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = ui(el.dataset.i18n)));
+  document.querySelectorAll("[data-wa]").forEach((a) => { a.href = `https://wa.me/${c.contact.whatsapp}`; a.target = "_blank"; a.rel = "noopener"; });
+  const h1 = document.querySelector("[data-hero-1]");
+  if (h1) {
+    h1.textContent = LANG === "ar" ? "تونتي تو" : "Twenty Two";
+    document.querySelector("[data-hero-2]").textContent = LANG === "ar" ? "ميديا هاوس" : "Media House";
+  }
+  const soc = document.getElementById("socials");
+  if (soc) soc.innerHTML = ["instagram", "facebook", "youtube"].map((k) =>
+    `<a href="${esc(c.contact[k])}" target="_blank" rel="noopener">${k[0].toUpperCase() + k.slice(1)}</a>`).join("");
+}
+
+// ---------- projects ----------
+const cats = () => Object.fromEntries(DATA.categories.map((x) => [x.id, t(x.name)]));
+const visible = () => DATA.projects.filter((p) => p.published && (p.youtube || p.video));
+const thumb = (p) => p.thumbnail || `https://img.youtube.com/vi/${p.youtube}/hqdefault.jpg`;
+
+function card(p, withSummary) {
+  return `
+    <button class="card" ${p.youtube ? `data-video="${esc(p.youtube)}"` : `data-file="${esc(p.video)}"`}${p.vertical ? " data-vertical" : ""} data-title="${esc(t(p.title))}">
+      <div class="thumb"><img src="${esc(thumb(p))}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div>
+      <div class="card-body">
+        <div class="card-cat">${esc(cats()[p.category])}</div>
+        <div class="card-title">${esc(t(p.title))}</div>
+        <div class="card-client">${esc(t(p.client))}</div>
+        ${withSummary && p.summary ? `<p class="card-summary">${esc(t(p.summary))}</p>` : ""}
+      </div>
+    </button>`;
+}
+
+function home() {
+  const ps = visible();
+  document.getElementById("featured-list").innerHTML = ps.filter((p) => p.featured).map((p) => card(p, true)).join("");
+  // one project from each category, so the home page shows the range of work
+  const latest = DATA.categories.map((c) => ps.find((p) => !p.featured && p.category === c.id)).filter(Boolean).slice(0, 6);
+  document.getElementById("latest-grid").innerHTML = latest.map((p) => card(p)).join("");
+
+  document.getElementById("services-list").innerHTML = DATA.services.map((s) => `<li>${esc(t(s))}</li>`).join("");
+  document.getElementById("sessions-teaser").innerHTML = DATA.galleries.slice(0, 4).map(sessionCover).join("");
+  document.getElementById("awards-list").innerHTML = DATA.awards.map((a) => `
+    <div class="award"><div class="laurel" aria-hidden="true">❦</div><div class="result">${esc(t(a.result))}</div>
+    <div class="fest" lang="en" dir="ltr">${esc(t(a.festival))}</div><div class="meta">${esc(t(a.date))} · ${esc(t(a.country))}</div></div>`).join("");
+  document.getElementById("quotes").innerHTML = DATA.testimonials.map((q) => `
+    <figure class="quote"><blockquote>“${esc(t(q.quote))}”</blockquote>
+    <figcaption><strong>${esc(t(q.name))}</strong><span>${esc(t(q.role))}</span></figcaption></figure>`).join("");
+}
+
+function work() {
+  const ps = visible();
+  const names = cats();
+  const used = DATA.categories.filter((c) => ps.some((p) => p.category === c.id));
+  const filters = document.getElementById("filters");
+  const grid = document.getElementById("work-grid");
+  const start = new URLSearchParams(location.search).get("cat") || "all";
+  filters.innerHTML = [["all", ui("all")], ...used.map((c) => [c.id, names[c.id]])]
+    .map(([id, n]) => `<button role="tab" data-cat="${id}" aria-selected="${id === start}">${esc(n)}</button>`).join("");
+  const render = (cat) => {
+    const list = cat === "all" ? ps : ps.filter((p) => p.category === cat);
+    grid.innerHTML = list.map((p) => card(p)).join("");
+  };
+  filters.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    filters.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", x === b));
+    const u = new URL(location.href);
+    b.dataset.cat === "all" ? u.searchParams.delete("cat") : u.searchParams.set("cat", b.dataset.cat);
+    history.replaceState(null, "", u);
+    render(b.dataset.cat);
+  });
+  render(used.some((c) => c.id === start) ? start : "all");
+}
+
+// ---------- galleries ----------
+const photoUrl = (g, f) => (/^(https?:)?\/\/|^images\//.test(f) ? f : `${DATA.galleryBase}${g.path}/_assets/media/${f}`);
+
+function sessionCover(g) {
+  return `
+    <a class="session" href="gallery.html#${esc(g.id)}">
+      <img src="${esc(photoUrl(g, g.photos[0]))}" alt="" loading="lazy">
+      <span class="session-name">${esc(t(g.title))}<small>${g.photos.length} ${esc(ui("photos"))}</small></span>
+    </a>`;
+}
+
+function gallery() {
+  document.getElementById("gallery-list").innerHTML = DATA.galleries.map((g) => `
+    <section class="gallery-block" id="${esc(g.id)}">
+      <h2>${esc(t(g.title))} <small>${g.photos.length} ${esc(ui("photos"))}</small></h2>
+      <div class="photos">
+        ${g.photos.map((f, i) => `<button class="photo" data-gallery="${esc(g.id)}" data-index="${i}"><img src="${esc(photoUrl(g, f))}" alt="${esc(t(g.title))} ${i + 1}" loading="lazy"></button>`).join("")}
+      </div>
+    </section>`).join("");
+
+  const lb = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  let cur = null, idx = 0;
+  const show = () => { img.src = photoUrl(cur, cur.photos[idx]); img.alt = `${t(cur.title)} ${idx + 1}`; };
+  const step = (d) => { idx = (idx + d + cur.photos.length) % cur.photos.length; show(); };
+  document.getElementById("gallery-list").addEventListener("click", (e) => {
+    const b = e.target.closest(".photo"); if (!b) return;
+    cur = DATA.galleries.find((g) => g.id === b.dataset.gallery); idx = +b.dataset.index; show(); lb.showModal();
+  });
+  lb.querySelector(".lb-prev").addEventListener("click", () => step(-1));
+  lb.querySelector(".lb-next").addEventListener("click", () => step(1));
+  // arrow keys follow reading direction: in Arabic the left arrow moves forward
+  const fwd = LANG === "ar" ? "ArrowLeft" : "ArrowRight";
+  lb.addEventListener("keydown", (e) => { if (e.key === fwd) step(1); else if (e.key.startsWith("Arrow") && /Left|Right/.test(e.key)) step(-1); });
+  lb.querySelector(".close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
+// ---------- video player (all pages): YouTube or a local file ----------
+function player() {
+  const dlg = document.getElementById("player");
+  const frame = document.getElementById("player-frame");
+  const vid = document.getElementById("player-video");
+  document.body.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-video],[data-file]"); if (!b) return;
+    const yt = b.dataset.video;
+    dlg.classList.toggle("is-file", !yt);
+    dlg.classList.toggle("is-vertical", b.hasAttribute("data-vertical"));
+    if (yt) frame.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`;
+    else { vid.src = b.dataset.file; vid.play().catch(() => {}); }
+    document.getElementById("player-title").textContent = b.dataset.title;
+    dlg.showModal();
+  });
+  dlg.querySelector(".close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => { frame.src = ""; vid.pause(); vid.removeAttribute("src"); vid.load(); });
+}
+
+async function init() {
+  DATA = await (await fetch("data/site.json")).json();
+  UI = DATA.ui;
+  if (LANG === "ar") document.title = document.title
+    .replace("Twenty Two Media House | Video Production in Egypt", "تونتي تو ميديا هاوس | إنتاج فيديو في مصر")
+    .replace("Our Work |", "أعمالنا |").replace("Gallery |", "الصور |").replace("| Twenty Two Media House", "| تونتي تو ميديا هاوس");
+  header(); footer(); fillStatic(); player();
+  ({ home, work, gallery })[PAGE]?.();
+}
+
+init().catch((err) => {
+  console.error(err);
+  document.body.insertAdjacentHTML("afterbegin", `<p style="padding:20px;color:#f66">Could not load data/site.json — open the site through a local server.</p>`);
+});

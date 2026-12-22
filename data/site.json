@@ -1,0 +1,1444 @@
+{
+  "_note": "Text can be a plain string (same in both languages) or { \"en\": ..., \"ar\": ... }.",
+  "company": {
+    "name": {
+      "en": "Twenty Two Media House",
+      "ar": "تونتي تو ميديا هاوس"
+    },
+    "tagline": {
+      "en": "Show the world your best side.",
+      "ar": "خلّي العالم يشوف أحلى ما فيك."
+    },
+    "description": {
+      "en": "Video production company in Mansoura, Egypt. Commercials, documentaries, medical content, podcasts & reels for brands in Egypt and the GCC.",
+      "ar": "شركة إنتاج فيديو في المنصورة، مصر. إعلانات وأفلام وثائقية ومحتوى طبي وبودكاست وريلز للبراندات في مصر والخليج."
+    },
+    "story": {
+      "en": "Since 2021, Twenty Two Media House has turned ideas into films that leave a lasting impact. Our team keeps pushing the boundaries of visual storytelling.",
+      "ar": "من 2021 وتونتي تو ميديا هاوس بتحوّل الأفكار لأفلام بتسيب أثر. وفريقنا لسه بيكسر حدود الحكي بالصورة."
+    },
+    "why": {
+      "en": "To ignite imaginations and elevate artistry through captivating visuals, achieving truly inspiring results.",
+      "ar": "نشعل الخيال ونرفع مستوى الفن بصورة تشد العين، ونطلع بنتايج تلهم بجد."
+    },
+    "frame": {
+      "en": "We create visual stories that inspire a world captivated by artistry and the power of evocative storytelling.",
+      "ar": "بنعمل حكايات مصورة تلهم عالم بيحب الفن وبيتأثر بالحكاية الحلوة."
+    },
+    "city": {
+      "en": "Mansoura, Egypt",
+      "ar": "المنصورة، مصر"
+    },
+    "contact": {
+      "whatsapp": "201092767217",
+      "whatsappDisplay": "+20 10 92767217",
+      "instagram": "https://www.instagram.com/22.media.house/",
+      "facebook": "https://www.facebook.com/22mediahouse",
+      "youtube": "https://www.youtube.com/@no2ta-films"
+    }
+  },
+  "ui": {
+    "work": {
+      "en": "Work",
+      "ar": "أعمالنا"
+    },
+    "gallery": {
+      "en": "Gallery",
+      "ar": "الصور"
+    },
+    "services": {
+      "en": "Services",
+      "ar": "خدماتنا"
+    },
+    "about": {
+      "en": "About",
+      "ar": "عنّا"
+    },
+    "letsTalk": {
+      "en": "Let's Talk",
+      "ar": "كلّمنا"
+    },
+    "viewWork": {
+      "en": "View Our Work",
+      "ar": "شوف شغلنا"
+    },
+    "whatsappUs": {
+      "en": "WhatsApp Us",
+      "ar": "كلّمنا واتساب"
+    },
+    "featured": {
+      "en": "Featured",
+      "ar": "أبرز أعمالنا"
+    },
+    "latestWork": {
+      "en": "Our Work",
+      "ar": "أعمالنا"
+    },
+    "allWork": {
+      "en": "See all work",
+      "ar": "كل الأعمال"
+    },
+    "all": {
+      "en": "All",
+      "ar": "الكل"
+    },
+    "ourServices": {
+      "en": "Our Services",
+      "ar": "خدماتنا"
+    },
+    "awards": {
+      "en": "Awards & Recognition",
+      "ar": "الجوايز والتكريمات"
+    },
+    "festivalJourney": {
+      "en": "Casanova's festival journey",
+      "ar": "رحلة فيلم «كازانوفا» في المهرجانات"
+    },
+    "story": {
+      "en": "The Twenty Two Story",
+      "ar": "حكاية تونتي تو"
+    },
+    "ourWhy": {
+      "en": "Our Why",
+      "ar": "ليه بنعمل كده"
+    },
+    "beyondFrame": {
+      "en": "Beyond the Frame",
+      "ar": "أبعد من الكادر"
+    },
+    "clientsSay": {
+      "en": "What Clients Say",
+      "ar": "عملاءنا بيقولوا إيه"
+    },
+    "tellUs": {
+      "en": "Tell us about your next project.",
+      "ar": "احكيلنا عن مشروعك الجاي."
+    },
+    "photoSessions": {
+      "en": "Photo Sessions",
+      "ar": "جلسات التصوير"
+    },
+    "photos": {
+      "en": "photos",
+      "ar": "صورة"
+    },
+    "workIntro": {
+      "en": "Commercials, documentaries, medical content, interviews and events — filter by type.",
+      "ar": "إعلانات ووثائقي ومحتوى طبي وإنترفيوهات وفعاليات. اختار النوع اللي عايز تشوفه."
+    },
+    "galleryIntro": {
+      "en": "Product and brand photography sessions.",
+      "ar": "جلسات تصوير منتجات وبراندات."
+    },
+    "close": {
+      "en": "Close",
+      "ar": "إغلاق"
+    },
+    "prev": {
+      "en": "Previous",
+      "ar": "السابق"
+    },
+    "next": {
+      "en": "Next",
+      "ar": "التالي"
+    },
+    "menu": {
+      "en": "Menu",
+      "ar": "القايمة"
+    },
+    "langSwitch": {
+      "en": "ع",
+      "ar": "ENG"
+    },
+    "langSwitchLabel": {
+      "en": "اقرأ بالعربي",
+      "ar": "Read in English"
+    },
+    "rights": {
+      "en": "Twenty Two Media House",
+      "ar": "تونتي تو ميديا هاوس"
+    }
+  },
+  "categories": [
+    {
+      "id": "government",
+      "name": {
+        "en": "Government & Documentary",
+        "ar": "حكومي ووثائقي"
+      }
+    },
+    {
+      "id": "commercial",
+      "name": {
+        "en": "Commercials",
+        "ar": "إعلانات"
+      }
+    },
+    {
+      "id": "promo",
+      "name": {
+        "en": "Promo Videos",
+        "ar": "فيديوهات برومو"
+      }
+    },
+    {
+      "id": "medical",
+      "name": {
+        "en": "Medical Content",
+        "ar": "محتوى طبي"
+      }
+    },
+    {
+      "id": "interviews",
+      "name": {
+        "en": "Interviews & Podcasts",
+        "ar": "إنترفيوهات وبودكاست"
+      }
+    },
+    {
+      "id": "events",
+      "name": {
+        "en": "Event Coverage",
+        "ar": "تغطية فعاليات"
+      }
+    },
+    {
+      "id": "realestate",
+      "name": {
+        "en": "Real Estate & Interiors",
+        "ar": "عقارات وديكور"
+      }
+    },
+    {
+      "id": "ugc",
+      "name": {
+        "en": "UGC & Product",
+        "ar": "UGC وتصوير منتجات"
+      }
+    },
+    {
+      "id": "motion",
+      "name": {
+        "en": "Motion Graphics",
+        "ar": "موشن جرافيك"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "dakahlia-official-film",
+      "category": "government",
+      "year": 2025,
+      "youtube": "fuwJokc_9i8",
+      "featured": true,
+      "published": true,
+      "title": {
+        "en": "The Official Film of Dakahlia Governorate",
+        "ar": "الفيلم التعريفي لمحافظة الدقهلية"
+      },
+      "client": {
+        "en": "Dakahlia Governorate",
+        "ar": "محافظة الدقهلية"
+      },
+      "summary": {
+        "en": "Our official film for Dakahlia Governorate, voiced by artist Ahmed Fouad Selim. Premiered at the Dakahlia celebrations, Mansoura 2025.",
+        "ar": "الفيلم التعريفي لمحافظة الدقهلية بصوت الفنان أحمد فؤاد سليم. اتعرض لأول مرة في أعياد الدقهلية، المنصورة 2025."
+      }
+    },
+    {
+      "id": "dakahlia-historical-film",
+      "category": "government",
+      "year": 2025,
+      "youtube": "2Fk0v9lZsF4",
+      "featured": true,
+      "published": true,
+      "title": {
+        "en": "The Historical Film of Dakahlia Governorate",
+        "ar": "الفيلم التاريخي لمحافظة الدقهلية"
+      },
+      "client": {
+        "en": "Dakahlia Governorate",
+        "ar": "محافظة الدقهلية"
+      },
+      "summary": {
+        "en": "A documentary on Dakahlia's history, presented by artist Ahmed Fouad Selim. Screened at the Dakahlia celebrations, Mansoura 2025.",
+        "ar": "فيلم وثائقي عن تاريخ الدقهلية، تقديم الفنان أحمد فؤاد سليم. اتعرض في أعياد الدقهلية، المنصورة 2025."
+      }
+    },
+    {
+      "id": "dakahlia-song",
+      "category": "government",
+      "year": 2026,
+      "youtube": null,
+      "featured": true,
+      "published": false,
+      "title": {
+        "en": "Ya Dakahlia — Governorate Song",
+        "ar": "أغنية «يا دقهلية»"
+      },
+      "client": {
+        "en": "Dakahlia Governorate",
+        "ar": "محافظة الدقهلية"
+      },
+      "summary": {
+        "en": "Waiting for the YouTube link.",
+        "ar": "مستني رابط يوتيوب."
+      }
+    },
+    {
+      "id": "ibn-hagar-ad",
+      "category": "commercial",
+      "year": 2026,
+      "youtube": null,
+      "published": false,
+      "title": {
+        "en": "Ibn Hagar Al-Asqalani Foundation",
+        "ar": "إعلان مؤسسة ابن حجر العسقلاني"
+      },
+      "client": {
+        "en": "Ibn Hagar Al-Asqalani Foundation",
+        "ar": "مؤسسة ابن حجر العسقلاني"
+      },
+      "summary": {
+        "en": "Waiting for the YouTube link and the client's approval.",
+        "ar": "مستني رابط يوتيوب وموافقة العميل."
+      }
+    },
+    {
+      "id": "mas-coolers",
+      "category": "commercial",
+      "youtube": "T3owTSvYqh4",
+      "published": true,
+      "title": {
+        "en": "MAS Coolers TV Ad",
+        "ar": "إعلان تلفزيوني لثلاجات MAS"
+      },
+      "client": "MAS"
+    },
+    {
+      "id": "aquaturk-atlantis",
+      "category": "commercial",
+      "youtube": "4lldoD-2fU8",
+      "published": true,
+      "title": {
+        "en": "Atlantis Filter",
+        "ar": "فلتر أطلانتس"
+      },
+      "client": {
+        "en": "Aquaturk Egypt",
+        "ar": "أكوا ترك مصر"
+      }
+    },
+    {
+      "id": "prizma-filter",
+      "category": "commercial",
+      "youtube": "dcKEN3OCh-8",
+      "published": true,
+      "title": {
+        "en": "Prizma Turkish Water Filter",
+        "ar": "فلتر مياه بريزما التركي"
+      },
+      "client": {
+        "en": "Aquaturk Egypt",
+        "ar": "أكوا ترك مصر"
+      }
+    },
+    {
+      "id": "dr-simba",
+      "category": "commercial",
+      "youtube": "WJe_roq-GuY",
+      "published": true,
+      "title": {
+        "en": "Dr Simba Music Clip",
+        "ar": "كليب Dr Simba"
+      },
+      "client": "Dr Simba"
+    },
+    {
+      "id": "we-care-billboard",
+      "category": "commercial",
+      "youtube": "9f2g2UYPzJM",
+      "published": true,
+      "title": {
+        "en": "WE CARE Hospital Billboard",
+        "ar": "بيلبورد مستشفى WE CARE"
+      },
+      "client": {
+        "en": "WE CARE Hospital",
+        "ar": "مستشفى WE CARE"
+      }
+    },
+    {
+      "id": "taj-lantern",
+      "category": "commercial",
+      "youtube": "ZRokAo9qUPQ",
+      "published": true,
+      "title": {
+        "en": "TAJ Lantern",
+        "ar": "فانوس TAJ"
+      },
+      "client": "Innovation Wood"
+    },
+    {
+      "id": "iwood-christmas",
+      "category": "commercial",
+      "youtube": "_C6XhZFhRmw",
+      "published": true,
+      "title": {
+        "en": "Christmas Products",
+        "ar": "منتجات الكريسماس"
+      },
+      "client": "I Wood"
+    },
+    {
+      "id": "trauxit",
+      "category": "commercial",
+      "youtube": "TZWguYFQnIk",
+      "published": true,
+      "title": {
+        "en": "TRAUXIT Presentation",
+        "ar": "فيديو تعريفي لـ TRAUXIT"
+      },
+      "client": "TRAUXIT"
+    },
+    {
+      "id": "track-auto",
+      "category": "promo",
+      "youtube": "QcEGQVjx-CA",
+      "published": true,
+      "title": {
+        "en": "Track Auto Car Service",
+        "ar": "مركز صيانة Track Auto"
+      },
+      "client": "Track Auto Fix Shop"
+    },
+    {
+      "id": "verde",
+      "category": "promo",
+      "youtube": "I6MbLcxFfqI",
+      "published": true,
+      "title": {
+        "en": "Verde Restaurant",
+        "ar": "مطعم فيردي"
+      },
+      "client": "Verde"
+    },
+    {
+      "id": "cubano",
+      "category": "promo",
+      "youtube": "t2Y8qNlVi_U",
+      "published": true,
+      "title": {
+        "en": "Cubano Bakery & Cafe",
+        "ar": "كوبانو بيكري آند كافيه"
+      },
+      "client": "Cubano"
+    },
+    {
+      "id": "sham-seasons-promo",
+      "category": "promo",
+      "youtube": "sJ8JrvCJWaE",
+      "published": true,
+      "title": {
+        "en": "Sham Seasons Promo",
+        "ar": "برومو شام سيزونز"
+      },
+      "client": "Sham Seasons"
+    },
+    {
+      "id": "serenity-sterilization",
+      "category": "medical",
+      "youtube": "E4qQfU83JVc",
+      "published": true,
+      "title": {
+        "en": "Sterilization at Serenity Dental Clinic",
+        "ar": "طرق التعقيم في عيادة سينيرتي للأسنان"
+      },
+      "client": {
+        "en": "Serenity Dental Clinic",
+        "ar": "عيادة سينيرتي"
+      }
+    },
+    {
+      "id": "mosaad-veneers",
+      "category": "medical",
+      "youtube": "5KkaF6FwO88",
+      "published": true,
+      "title": {
+        "en": "Your Guide to Dental Veneers",
+        "ar": "دليلك لعمل الفينيرز"
+      },
+      "client": {
+        "en": "Dr. Ahmed Mosaad — White Zone",
+        "ar": "د. أحمد مسعد — وايت زون"
+      }
+    },
+    {
+      "id": "sf-clinic",
+      "category": "medical",
+      "youtube": "k7vFktcrfKs",
+      "published": true,
+      "title": {
+        "en": "S&F Clinic Promo",
+        "ar": "برومو عيادة S&F"
+      },
+      "client": "S&F Clinic"
+    },
+    {
+      "id": "aquaturk-ceo",
+      "category": "interviews",
+      "youtube": "ZcDwYa5pcjM",
+      "published": true,
+      "title": {
+        "en": "Aquaturk CEO Interview",
+        "ar": "حوار مع المدير التنفيذي لأكوا ترك"
+      },
+      "client": {
+        "en": "Aquaturk Egypt",
+        "ar": "أكوا ترك مصر"
+      }
+    },
+    {
+      "id": "alhussiny-dekka",
+      "category": "interviews",
+      "youtube": "g_oaFo5lVSU",
+      "published": true,
+      "title": {
+        "en": "DEKKA with Dr. Abdulrahman Alhussiny",
+        "ar": "«دكّة» مع د. عبد الرحمن الحسيني"
+      },
+      "client": {
+        "en": "Dr. Abdulrahman Alhussiny",
+        "ar": "د. عبد الرحمن الحسيني"
+      }
+    },
+    {
+      "id": "elgallab-opening",
+      "category": "events",
+      "youtube": "lz13SO-Mvr4",
+      "published": true,
+      "title": {
+        "en": "El-Gallab Pharmacy Grand Opening",
+        "ar": "افتتاح صيدلية الجلاب"
+      },
+      "client": {
+        "en": "El-Gallab Pharmacy",
+        "ar": "صيدلية الجلاب"
+      }
+    },
+    {
+      "id": "watrex-expo",
+      "category": "events",
+      "youtube": "_oiQxfpohVE",
+      "published": true,
+      "title": {
+        "en": "Watrex Expo",
+        "ar": "معرض Watrex"
+      },
+      "client": {
+        "en": "Aquaturk Egypt",
+        "ar": "أكوا ترك مصر"
+      }
+    },
+    {
+      "id": "sham-seasons-opening",
+      "category": "events",
+      "youtube": "IP8f_csvmlY",
+      "published": true,
+      "title": {
+        "en": "Sham Seasons Grand Opening",
+        "ar": "افتتاح شام سيزونز"
+      },
+      "client": "Sham Seasons"
+    },
+    {
+      "id": "garland-opening",
+      "category": "events",
+      "youtube": "q-6JPV1pt5A",
+      "published": true,
+      "title": {
+        "en": "Garland Opening",
+        "ar": "افتتاح Garland"
+      },
+      "client": "Garland"
+    },
+    {
+      "id": "ionic-interior",
+      "category": "realestate",
+      "youtube": "HbtAIOfZU1w",
+      "published": true,
+      "title": {
+        "en": "Interior Videography Session",
+        "ar": "تصوير ديكورات داخلية"
+      },
+      "client": "Ionic Construction"
+    },
+    {
+      "id": "shaker-location",
+      "category": "realestate",
+      "youtube": "xQbkhg5h44Y",
+      "published": true,
+      "title": {
+        "en": "New Location Shoot",
+        "ar": "تصوير اللوكيشن الجديد"
+      },
+      "client": "Shaker Photography"
+    },
+    {
+      "id": "canva-c1",
+      "category": "commercial",
+      "youtube": null,
+      "video": "videos/c1.mp4",
+      "thumbnail": "images/posters/c1.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Aquaturk Podcast Promo",
+        "ar": "برومو بودكاست أكوا ترك"
+      },
+      "client": {
+        "en": "Aquaturk",
+        "ar": "أكوا ترك"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-c8",
+      "category": "commercial",
+      "youtube": null,
+      "video": "videos/c8.mp4",
+      "thumbnail": "images/posters/c8.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Aquaturk — King of Safety",
+        "ar": "أكوا ترك — ملك الأمان"
+      },
+      "client": {
+        "en": "Aquaturk",
+        "ar": "أكوا ترك"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-c2",
+      "category": "commercial",
+      "youtube": null,
+      "video": "videos/c2.mp4",
+      "thumbnail": "images/posters/c2.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Medical Clinic Commercial",
+        "ar": "إعلان عيادة طبية"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-c5",
+      "category": "commercial",
+      "youtube": null,
+      "video": "videos/c5.mp4",
+      "thumbnail": "images/posters/c5.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Craftsmanship Commercial",
+        "ar": "إعلان الصنعة"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-p1",
+      "category": "promo",
+      "youtube": null,
+      "video": "videos/p1.mp4",
+      "thumbnail": "images/posters/p1.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Spark Co-working Space",
+        "ar": "سبارك كو-ووركينج سبيس"
+      },
+      "client": {
+        "en": "Spark",
+        "ar": "سبارك"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-p2",
+      "category": "promo",
+      "youtube": null,
+      "video": "videos/p2.mp4",
+      "thumbnail": "images/posters/p2.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Track Auto Teaser",
+        "ar": "تيزر تراك أوتو"
+      },
+      "client": {
+        "en": "Track Auto",
+        "ar": "تراك أوتو"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-p3",
+      "category": "promo",
+      "youtube": null,
+      "video": "videos/p3.mp4",
+      "thumbnail": "images/posters/p3.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "City Promo",
+        "ar": "برومو المدينة"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-p4",
+      "category": "promo",
+      "youtube": null,
+      "video": "videos/p4.mp4",
+      "thumbnail": "images/posters/p4.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "On the Road Promo",
+        "ar": "برومو على الطريق"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-p5",
+      "category": "promo",
+      "youtube": null,
+      "video": "videos/p5.mp4",
+      "thumbnail": "images/posters/p5.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Triunfo Football Academy",
+        "ar": "أكاديمية تريونفو لكرة القدم"
+      },
+      "client": {
+        "en": "Triunfo Football Academy",
+        "ar": "أكاديمية تريونفو"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-i2",
+      "category": "interviews",
+      "youtube": null,
+      "video": "videos/i2.mp4",
+      "thumbnail": "images/posters/i2.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Dr. Amr Elbeialy",
+        "ar": "د. عمرو البيلي"
+      },
+      "client": {
+        "en": "White Bright",
+        "ar": "وايت برايت"
+      },
+      "vertical": true,
+      "checkTitle": true
+    },
+    {
+      "id": "canva-i3",
+      "category": "interviews",
+      "youtube": null,
+      "video": "videos/i3.mp4",
+      "thumbnail": "images/posters/i3.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Dr. Ahmed Nour",
+        "ar": "د. أحمد نور"
+      },
+      "client": {
+        "en": "Nour Dental",
+        "ar": "نور لطب الأسنان"
+      },
+      "vertical": true,
+      "checkTitle": true
+    },
+    {
+      "id": "canva-i4",
+      "category": "interviews",
+      "youtube": null,
+      "video": "videos/i4.mp4",
+      "thumbnail": "images/posters/i4.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Laser Treatment Talk",
+        "ar": "حوار عن أجهزة الليزر"
+      },
+      "vertical": true,
+      "checkTitle": true
+    },
+    {
+      "id": "canva-i5",
+      "category": "interviews",
+      "youtube": null,
+      "video": "videos/i5.mp4",
+      "thumbnail": "images/posters/i5.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Doctor Talk Reel",
+        "ar": "ريل حوار طبي"
+      },
+      "vertical": true,
+      "checkTitle": true
+    },
+    {
+      "id": "canva-e1",
+      "category": "events",
+      "youtube": null,
+      "video": "videos/e1.mp4",
+      "thumbnail": "images/posters/e1.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Aquaturk at Watrex Expo",
+        "ar": "أكوا ترك في معرض واتركس"
+      },
+      "client": {
+        "en": "Aquaturk",
+        "ar": "أكوا ترك"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-e2",
+      "category": "events",
+      "youtube": null,
+      "video": "videos/e2.mp4",
+      "thumbnail": "images/posters/e2.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Aquaturk Ramadan Iftar",
+        "ar": "إفطار أكوا ترك في رمضان"
+      },
+      "client": {
+        "en": "Aquaturk",
+        "ar": "أكوا ترك"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-e3",
+      "category": "events",
+      "youtube": null,
+      "video": "videos/e3.mp4",
+      "thumbnail": "images/posters/e3.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "El-Gallab Community Day",
+        "ar": "يوم الجلاب المجتمعي"
+      },
+      "client": {
+        "en": "El-Gallab",
+        "ar": "الجلاب"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-u2",
+      "category": "ugc",
+      "youtube": null,
+      "video": "videos/u2.mp4",
+      "thumbnail": "images/posters/u2.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "I Wood Gifts",
+        "ar": "هدايا آي وود"
+      },
+      "client": {
+        "en": "I Wood",
+        "ar": "آي وود"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-u4",
+      "category": "ugc",
+      "youtube": null,
+      "video": "videos/u4.mp4",
+      "thumbnail": "images/posters/u4.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "I Wood Ramadan Lantern",
+        "ar": "فانوس آي وود"
+      },
+      "client": {
+        "en": "I Wood",
+        "ar": "آي وود"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-u3",
+      "category": "ugc",
+      "youtube": null,
+      "video": "videos/u3.mp4",
+      "thumbnail": "images/posters/u3.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Fresh Fridge UGC",
+        "ar": "UGC الثلاجة"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-r1",
+      "category": "realestate",
+      "youtube": null,
+      "video": "videos/r1.mp4",
+      "thumbnail": "images/posters/r1.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Luxury Interior Tour",
+        "ar": "جولة في تصميم داخلي فاخر"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-r2",
+      "category": "realestate",
+      "youtube": null,
+      "video": "videos/r2.mp4",
+      "thumbnail": "images/posters/r2.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Bedroom Showcase",
+        "ar": "عرض غرفة نوم"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-r3",
+      "category": "realestate",
+      "youtube": null,
+      "video": "videos/r3.mp4",
+      "thumbnail": "images/posters/r3.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Furnished Apartment Tour",
+        "ar": "جولة في شقة مفروشة"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-m1",
+      "category": "motion",
+      "youtube": null,
+      "video": "videos/m1.mp4",
+      "thumbnail": "images/posters/m1.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "White Zone — Whitening in 45 Minutes",
+        "ar": "وايت زون — تبييض في 45 دقيقة"
+      },
+      "client": {
+        "en": "White Zone",
+        "ar": "وايت زون"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-m2",
+      "category": "motion",
+      "youtube": null,
+      "video": "videos/m2.mp4",
+      "thumbnail": "images/posters/m2.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "TRAUXIT Logo Animation",
+        "ar": "أنيميشن لوجو تراوكسيت"
+      },
+      "client": {
+        "en": "TRAUXIT",
+        "ar": "تراوكسيت"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-m3",
+      "category": "motion",
+      "youtube": null,
+      "video": "videos/m3.mp4",
+      "thumbnail": "images/posters/m3.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Spa Massage Motion",
+        "ar": "موشن سبا ومساج"
+      },
+      "vertical": true,
+      "checkTitle": true
+    },
+    {
+      "id": "canva-m4",
+      "category": "motion",
+      "youtube": null,
+      "video": "videos/m4.mp4",
+      "thumbnail": "images/posters/m4.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Aquaturk 3D Filter",
+        "ar": "فلتر أكوا ترك 3D"
+      },
+      "client": {
+        "en": "Aquaturk",
+        "ar": "أكوا ترك"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-m5",
+      "category": "motion",
+      "youtube": null,
+      "video": "videos/m5.mp4",
+      "thumbnail": "images/posters/m5.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "CRAVE Motion",
+        "ar": "موشن كريف"
+      },
+      "client": {
+        "en": "CRAVE",
+        "ar": "كريف"
+      },
+      "vertical": true,
+      "checkTitle": true
+    },
+    {
+      "id": "canva-m6",
+      "category": "motion",
+      "youtube": null,
+      "video": "videos/m6.mp4",
+      "thumbnail": "images/posters/m6.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Corporate Motion Story",
+        "ar": "قصة موشن لشركة"
+      },
+      "checkTitle": true
+    },
+    {
+      "id": "canva-m7",
+      "category": "motion",
+      "youtube": null,
+      "video": "videos/m7.mp4",
+      "thumbnail": "images/posters/m7.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Eid Greeting",
+        "ar": "تهنئة العيد"
+      },
+      "vertical": true,
+      "checkTitle": true
+    },
+    {
+      "id": "canva-m8",
+      "category": "motion",
+      "youtube": null,
+      "video": "videos/m8.mp4",
+      "thumbnail": "images/posters/m8.webp",
+      "featured": false,
+      "published": true,
+      "title": {
+        "en": "Home Fitness Animation",
+        "ar": "أنيميشن رياضة في البيت"
+      },
+      "checkTitle": true
+    }
+  ],
+  "galleries": [
+    {
+      "id": "trauxit",
+      "title": {
+        "en": "Trauxit Session",
+        "ar": "جلسة Trauxit"
+      },
+      "path": "gallery-trauxitsession",
+      "photos": [
+        "images/trauxit/01.webp",
+        "images/trauxit/02.webp",
+        "images/trauxit/03.webp",
+        "images/trauxit/04.webp",
+        "images/trauxit/05.webp",
+        "images/trauxit/06.webp",
+        "images/trauxit/07.webp",
+        "images/trauxit/08.webp"
+      ]
+    },
+    {
+      "id": "bagsa",
+      "title": {
+        "en": "Bagsa Session",
+        "ar": "جلسة Bagsa"
+      },
+      "path": "gallery-basasession",
+      "photos": [
+        "images/bagsa/01.webp",
+        "images/bagsa/02.webp",
+        "images/bagsa/03.webp",
+        "images/bagsa/04.webp"
+      ]
+    },
+    {
+      "id": "iwood",
+      "title": {
+        "en": "I Wood Session",
+        "ar": "جلسة I Wood"
+      },
+      "path": "gallery-iwoodsession",
+      "photos": [
+        "images/iwood/01.webp",
+        "images/iwood/02.webp",
+        "images/iwood/03.webp",
+        "images/iwood/04.webp",
+        "images/iwood/05.webp",
+        "images/iwood/06.webp",
+        "images/iwood/07.webp",
+        "images/iwood/08.webp"
+      ]
+    },
+    {
+      "id": "aquaturk",
+      "title": {
+        "en": "Aquaturk Products",
+        "ar": "منتجات أكوا ترك"
+      },
+      "path": "gallery-aquaturksession",
+      "photos": [
+        "images/aquaturk/01.webp",
+        "images/aquaturk/02.webp",
+        "images/aquaturk/03.webp",
+        "images/aquaturk/04.webp",
+        "images/aquaturk/05.webp",
+        "images/aquaturk/06.webp",
+        "images/aquaturk/07.webp",
+        "images/aquaturk/08.webp",
+        "images/aquaturk/09.webp",
+        "images/aquaturk/10.webp",
+        "images/aquaturk/11.webp",
+        "images/aquaturk/12.webp",
+        "images/aquaturk/13.webp",
+        "images/aquaturk/14.webp",
+        "images/aquaturk/15.webp",
+        "images/aquaturk/16.webp"
+      ]
+    },
+    {
+      "id": "crave",
+      "title": {
+        "en": "CRAVE Session",
+        "ar": "جلسة CRAVE"
+      },
+      "path": "gallery-cravesession",
+      "photos": [
+        "images/crave/01.webp",
+        "images/crave/02.webp",
+        "images/crave/03.webp",
+        "images/crave/04.webp",
+        "images/crave/05.webp",
+        "images/crave/06.webp"
+      ]
+    },
+    {
+      "id": "hayah",
+      "title": {
+        "en": "Hayah Session",
+        "ar": "جلسة Hayah"
+      },
+      "path": "gallery-hayahsession",
+      "photos": [
+        "images/hayah/01.webp",
+        "images/hayah/02.webp",
+        "images/hayah/03.webp",
+        "images/hayah/04.webp",
+        "images/hayah/05.webp",
+        "images/hayah/06.webp",
+        "images/hayah/07.webp",
+        "images/hayah/08.webp"
+      ]
+    },
+    {
+      "id": "rozana",
+      "title": {
+        "en": "Rozana Session",
+        "ar": "جلسة Rozana"
+      },
+      "path": "gallery-rozanasession",
+      "photos": [
+        "images/rozana/01.webp",
+        "images/rozana/02.webp",
+        "images/rozana/03.webp",
+        "images/rozana/04.webp"
+      ]
+    },
+    {
+      "id": "solid",
+      "title": {
+        "en": "SOLID Session",
+        "ar": "جلسة SOLID"
+      },
+      "path": "gallery-solidsession",
+      "photos": [
+        "images/solid/01.webp",
+        "images/solid/02.webp",
+        "images/solid/03.webp",
+        "images/solid/04.webp"
+      ]
+    },
+    {
+      "id": "trauxit-products",
+      "title": {
+        "en": "Trauxit Products",
+        "ar": "منتجات Trauxit"
+      },
+      "path": "gallery-trauxitproductsession",
+      "photos": [
+        "images/trauxit-products/01.webp",
+        "images/trauxit-products/02.webp",
+        "images/trauxit-products/03.webp",
+        "images/trauxit-products/04.webp"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "en": "Commercial Video Production",
+      "ar": "إنتاج الإعلانات"
+    },
+    {
+      "en": "Social Media Interviews",
+      "ar": "إنترفيوهات السوشيال ميديا"
+    },
+    {
+      "en": "Event Coverage",
+      "ar": "تغطية الفعاليات"
+    },
+    {
+      "en": "UGC & Product Videography",
+      "ar": "فيديوهات UGC والمنتجات"
+    },
+    {
+      "en": "Product Photography",
+      "ar": "تصوير المنتجات"
+    },
+    {
+      "en": "Podcast",
+      "ar": "بودكاست"
+    },
+    {
+      "en": "Post-Production",
+      "ar": "المونتاج وما بعد الإنتاج"
+    },
+    {
+      "en": "Motion Graphics & Infographics",
+      "ar": "موشن جرافيك وإنفوجراف"
+    },
+    {
+      "en": "Graphic Design",
+      "ar": "جرافيك ديزاين"
+    },
+    {
+      "en": "Promo Videos",
+      "ar": "فيديوهات برومو"
+    },
+    {
+      "en": "Real Estate Videography & Photography",
+      "ar": "تصوير العقارات فيديو وفوتو"
+    },
+    {
+      "en": "Identity Design",
+      "ar": "تصميم الهوية البصرية"
+    }
+  ],
+  "awards": [
+    {
+      "festival": "Festival del Cinema di Cefalù",
+      "result": {
+        "en": "Nominee",
+        "ar": "ترشيح"
+      },
+      "date": {
+        "en": "September 2023",
+        "ar": "سبتمبر 2023"
+      },
+      "country": {
+        "en": "Italy",
+        "ar": "إيطاليا"
+      }
+    },
+    {
+      "festival": "Student World Impact Film Festival",
+      "result": {
+        "en": "Semi-Finalist",
+        "ar": "نصف نهائي"
+      },
+      "date": {
+        "en": "June 2023",
+        "ar": "يونيو 2023"
+      },
+      "country": {
+        "en": "Canada",
+        "ar": "كندا"
+      }
+    },
+    {
+      "festival": "Zlatý Voči — International Film Festival of Audiovisual Theory Students",
+      "result": {
+        "en": "Selected",
+        "ar": "اختيار رسمي"
+      },
+      "date": {
+        "en": "September 2023",
+        "ar": "سبتمبر 2023"
+      },
+      "country": {
+        "en": "Czech Republic",
+        "ar": "التشيك"
+      }
+    }
+  ],
+  "testimonials": [
+    {
+      "name": {
+        "en": "Ahmed Taha",
+        "ar": "أحمد طه"
+      },
+      "role": {
+        "en": "CEO of Aquazaha company",
+        "ar": "المدير التنفيذي لشركة أكوا زها"
+      },
+      "quote": {
+        "en": "Twenty Two Media House consistently delivers exceptional quality and creativity. Their attention to detail and ability to capture the essence of our brand is remarkable. Highly recommend!",
+        "ar": "تونتي تو دايمًا بيقدموا جودة وإبداع استثنائيين. اهتمامهم بالتفاصيل وقدرتهم يمسكوا روح البراند بتاعنا حاجة مميزة جدًا. أنصح بيهم جدًا!"
+      }
+    },
+    {
+      "name": {
+        "en": "Elhosseiny Elaskalany",
+        "ar": "الحسيني العسقلاني"
+      },
+      "role": {
+        "en": "Lawyer and Legal Advisor",
+        "ar": "محامي ومستشار قانوني"
+      },
+      "quote": {
+        "en": "I was extremely impressed with the quality and professionalism of Twenty Two Media House. They delivered outstanding videos for my legal practice, exceeding my expectations in every way.",
+        "ar": "انبهرت جدًا بجودة واحترافية تونتي تو. عملوا فيديوهات ممتازة لمكتبي، وكانت أحسن من توقعاتي في كل حاجة."
+      }
+    },
+    {
+      "name": {
+        "en": "Dr. Ahmed Mosaad",
+        "ar": "د. أحمد مسعد"
+      },
+      "role": {
+        "en": "Founder of White Zone Dental Clinic",
+        "ar": "مؤسس عيادة وايت زون للأسنان"
+      },
+      "quote": {
+        "en": "Twenty Two Media House delivered stunning results! Their video and design work perfectly captured the essence of our clinic, showcasing our commitment to both artistry and advanced technology.",
+        "ar": "النتيجة كانت مبهرة! الفيديو والتصميم عبّروا عن روح العيادة بالظبط، ووضّحوا اهتمامنا بالفن والتكنولوجيا الحديثة مع بعض."
+      }
+    },
+    {
+      "name": {
+        "en": "Aya Mahmoud",
+        "ar": "آية محمود"
+      },
+      "role": {
+        "en": "CEO and founder of Davinci Agency",
+        "ar": "مؤسسة ومديرة دافنشي إيجنسي"
+      },
+      "quote": {
+        "en": "Working with Twenty Two Media House has been a fantastic experience! They truly understand my vision for Davinci Agency and consistently deliver high-quality work.",
+        "ar": "الشغل مع تونتي تو تجربة رائعة! فاهمين رؤيتي لدافنشي إيجنسي كويس، ودايمًا شغلهم بجودة عالية."
+      }
+    },
+    {
+      "name": {
+        "en": "Hesham",
+        "ar": "هشام"
+      },
+      "role": {
+        "en": "CEO and founder of I Wood company",
+        "ar": "مؤسس ومدير شركة I Wood"
+      },
+      "quote": {
+        "en": "Twenty Two Media House exceeded my expectations in every way. The quality of their photography and videography is outstanding, and they truly captured the essence of my brand, I-Wood.",
+        "ar": "تونتي تو كانوا أحسن من توقعاتي في كل حاجة. جودة التصوير فوتو وفيديو ممتازة، وعبّروا عن روح البراند بتاعي I-Wood بجد."
+      }
+    },
+    {
+      "name": {
+        "en": "Dr. Samir Gawdat",
+        "ar": "د. سمير جودت"
+      },
+      "role": {
+        "en": "Psychologist",
+        "ar": "أخصائي نفسي"
+      },
+      "quote": {
+        "en": "Twenty Two Media House expertly captured the essence of my psychology practice with an impactful video. Their understanding and quality of work are exceptional!",
+        "ar": "عبّروا عن طبيعة شغلي النفسي بفيديو مؤثر وباحترافية. فهمهم وجودة شغلهم استثنائيين!"
+      }
+    },
+    {
+      "name": {
+        "en": "Mohamed Elmandarawy",
+        "ar": "محمد المندراوي"
+      },
+      "role": {
+        "en": "Team Leader at Remax",
+        "ar": "تيم ليدر في ريماكس"
+      },
+      "quote": {
+        "en": "Twenty Two Media House delivered outstanding results with incredible efficiency! Their team truly understands real estate, producing high-quality photos and videos that perfectly showcased our properties.",
+        "ar": "نتايج ممتازة وبسرعة رهيبة! الفريق فاهم العقارات كويس، وعملوا صور وفيديوهات بجودة عالية عرضت وحداتنا أحسن عرض."
+      }
+    },
+    {
+      "name": {
+        "en": "Dr. Amr El Beialy",
+        "ar": "د. عمرو البيلي"
+      },
+      "role": {
+        "en": "Founder of White Bright clinic",
+        "ar": "مؤسس عيادة وايت برايت"
+      },
+      "quote": {
+        "en": "Twenty Two Media House delivered a fantastic experience! Their team was professional, efficient, and made the entire process smooth and comfortable. The quality of their work is top-notch.",
+        "ar": "تجربة رائعة! الفريق محترف وسريع، وخلّى كل خطوة سهلة ومريحة. وجودة الشغل على أعلى مستوى."
+      }
+    }
+  ]
+}
