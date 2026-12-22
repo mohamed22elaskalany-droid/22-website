@@ -72,12 +72,15 @@ function fillStatic() {
 
 // ---------- projects ----------
 const cats = () => Object.fromEntries(DATA.categories.map((x) => [x.id, t(x.name)]));
-const visible = () => DATA.projects.filter((p) => p.published && (p.youtube || p.video));
+const visible = () => DATA.projects.filter((p) => p.published && (p.youtube || p.drive || p.video));
+// where a video plays from: YouTube, Google Drive (shared "anyone with the link"), or a file in videos/
+const srcAttr = (p) => p.youtube ? `data-video="${esc(p.youtube)}"` : p.drive ? `data-drive="${esc(p.drive)}"` : `data-file="${esc(p.video)}"`;
+const driveEmbed = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
 const thumb = (p) => p.thumbnail || `https://img.youtube.com/vi/${p.youtube}/hqdefault.jpg`;
 
 function card(p, withSummary) {
   return `
-    <button class="card" ${p.youtube ? `data-video="${esc(p.youtube)}"` : `data-file="${esc(p.video)}"`}${p.vertical ? " data-vertical" : ""} data-title="${esc(t(p.title))}">
+    <button class="card" ${srcAttr(p)}${p.vertical ? " data-vertical" : ""} data-title="${esc(t(p.title))}">
       <div class="thumb"><img src="${esc(thumb(p))}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div>
       <div class="card-body">
         <div class="card-cat">${esc(cats()[p.category])}</div>
@@ -91,7 +94,7 @@ function card(p, withSummary) {
 // ---------- moving film strips in the hero ----------
 function film(ps) {
   const pick = (start) => ps.filter((_, i) => i % 2 === start).slice(0, 12);
-  const frame = (p) => `<button class="frame" ${p.youtube ? `data-video="${esc(p.youtube)}"` : `data-file="${esc(p.video)}"`}${p.vertical ? " data-vertical" : ""} data-title="${esc(t(p.title))}" tabindex="-1"><img src="${esc(thumb(p))}" alt="" loading="lazy"></button>`;
+  const frame = (p) => `<button class="frame" ${srcAttr(p)}${p.vertical ? " data-vertical" : ""} data-title="${esc(t(p.title))}" tabindex="-1"><img src="${esc(thumb(p))}" alt="" loading="lazy"></button>`;
   [["reel-a", pick(0)], ["reel-b", pick(1)]].forEach(([id, list]) => {
     const html = list.map(frame).join("");
     document.getElementById(id).innerHTML = html + html; // doubled so the loop is seamless
@@ -147,20 +150,69 @@ function iris() {
   new IntersectionObserver(([e]) => { visibleNow = e.isIntersecting; if (visibleNow) loop(); }, { threshold: 0.35 }).observe(svg);
 }
 
+// Festival laurel wreath: two leafy branches curving up around the festival name.
+function laurel() {
+  const cx = 100, cy = 84, r = 66, leaves = [];
+  for (let i = 0; i < 11; i++) {
+    const deg = 108 + i * 13.5, a = (deg * Math.PI) / 180;
+    const side = i % 2 ? 7 : -5; // alternate outer and inner leaves
+    const x = cx + (r + side) * Math.cos(a), y = cy + (r + side) * Math.sin(a);
+    const rot = deg + 90 + (i % 2 ? -28 : 28);
+    const s = 1 - i * 0.035;
+    leaves.push(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(10 * s).toFixed(1)}" ry="${(3.8 * s).toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`);
+  }
+  const a0 = (104 * Math.PI) / 180, a1 = (252 * Math.PI) / 180;
+  const stem = `<path d="M${(cx + r * Math.cos(a0)).toFixed(1)} ${(cy + r * Math.sin(a0)).toFixed(1)} A${r} ${r} 0 0 1 ${(cx + r * Math.cos(a1)).toFixed(1)} ${(cy + r * Math.sin(a1)).toFixed(1)}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+  const branch = `${stem}<g fill="currentColor">${leaves.join("")}</g>`;
+  return `<svg class="wreath" viewBox="0 0 200 168" aria-hidden="true"><g>${branch}</g><g transform="translate(200 0) scale(-1 1)">${branch}</g></svg>`;
+}
+
 function home() {
   const ps = visible();
   film(ps);
   iris();
-  document.getElementById("featured-list").innerHTML = ps.filter((p) => p.featured).map((p) => card(p, true)).join("");
+  const star = ps.find((p) => p.spotlight);
+  const spot = document.getElementById("spotlight");
+  if (star && spot) {
+    spot.hidden = false;
+    const media = star.drive || star.youtube
+      ? `<img src="${esc(thumb(star))}" alt="">`
+      : `<video id="spot-video" src="${esc(star.video)}" poster="${esc(star.thumbnail)}" controls playsinline preload="none"></video>`;
+    spot.innerHTML = `
+      <div class="wrap spot-inner">
+        <div class="spot-text">
+          <p class="eyebrow">${esc(ui("spotlight"))} · ${esc(t(star.client))}</p>
+          <h2 class="spot-title">${esc(t(star.title))}</h2>
+          ${star.summary ? `<p class="lead">${esc(t(star.summary))}</p>` : ""}
+        </div>
+        <div class="spot-video">${media}
+          <button class="spot-play" aria-label="${esc(ui("play"))}"><span>▶</span></button>
+        </div>
+      </div>`;
+    const box = spot.querySelector(".spot-video"), b = spot.querySelector(".spot-play"), v = box.querySelector("video");
+    b.addEventListener("click", () => {
+      b.hidden = true;
+      if (v) return v.play();
+      const src = star.drive ? driveEmbed(star.drive) : `https://www.youtube-nocookie.com/embed/${star.youtube}?autoplay=1&rel=0`;
+      box.querySelector("img").outerHTML = `<iframe src="${src}" title="${esc(t(star.title))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    });
+    if (v) v.addEventListener("play", () => (b.hidden = true));
+  }
+  document.getElementById("featured-list").innerHTML = ps.filter((p) => p.featured && !p.spotlight).map((p) => card(p, true)).join("");
   // one project from each category, so the home page shows the range of work
   const latest = DATA.categories.map((c) => ps.find((p) => !p.featured && p.category === c.id)).filter(Boolean).slice(0, 6);
   document.getElementById("latest-grid").innerHTML = latest.map((p) => card(p)).join("");
 
   document.getElementById("services-list").innerHTML = DATA.services.map((s) => `<li>${esc(t(s))}</li>`).join("");
   document.getElementById("sessions-teaser").innerHTML = DATA.galleries.slice(0, 4).map(sessionCover).join("");
+  const wreath = laurel();
   document.getElementById("awards-list").innerHTML = DATA.awards.map((a) => `
-    <div class="award"><div class="laurel" aria-hidden="true">❦</div><div class="result">${esc(t(a.result))}</div>
-    <div class="fest" lang="en" dir="ltr">${esc(t(a.festival))}</div><div class="meta">${esc(t(a.date))} · ${esc(t(a.country))}</div></div>`).join("");
+    <div class="award">
+      <div class="laurel-badge">${wreath}<div class="fest" lang="en" dir="ltr">${esc(t(a.short || a.festival))}</div></div>
+      <div class="result">${esc(t(a.result))}</div>
+      ${a.short ? `<div class="fest-full" lang="en" dir="ltr">${esc(t(a.festival))}</div>` : ""}
+      <div class="meta">${esc(t(a.date))} · ${esc(t(a.country))}</div>
+    </div>`).join("");
   document.getElementById("quotes").innerHTML = DATA.testimonials.map((q) => `
     <figure class="quote"><blockquote>“${esc(t(q.quote))}”</blockquote>
     <figcaption><strong>${esc(t(q.name))}</strong><span>${esc(t(q.role))}</span></figcaption></figure>`).join("");
@@ -229,17 +281,18 @@ function gallery() {
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
-// ---------- video player (all pages): YouTube or a local file ----------
+// ---------- video player (all pages): YouTube, Google Drive or a local file ----------
 function player() {
   const dlg = document.getElementById("player");
   const frame = document.getElementById("player-frame");
   const vid = document.getElementById("player-video");
   document.body.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-video],[data-file]"); if (!b) return;
-    const yt = b.dataset.video;
-    dlg.classList.toggle("is-file", !yt);
+    const b = e.target.closest("[data-video],[data-drive],[data-file]"); if (!b) return;
+    const yt = b.dataset.video, drv = b.dataset.drive;
+    dlg.classList.toggle("is-file", !yt && !drv);
     dlg.classList.toggle("is-vertical", b.hasAttribute("data-vertical"));
     if (yt) frame.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`;
+    else if (drv) frame.src = driveEmbed(drv);
     else { vid.src = b.dataset.file; vid.play().catch(() => {}); }
     document.getElementById("player-title").textContent = b.dataset.title;
     dlg.showModal();

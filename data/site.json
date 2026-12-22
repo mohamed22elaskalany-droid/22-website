@@ -71,6 +71,14 @@
       "en": "Featured",
       "ar": "أبرز أعمالنا"
     },
+    "spotlight": {
+      "en": "New release",
+      "ar": "جديدنا"
+    },
+    "play": {
+      "en": "Play the video",
+      "ar": "شغّل الفيديو"
+    },
     "latestWork": {
       "en": "Our Work",
       "ar": "أعمالنا"
@@ -270,9 +278,8 @@
       "id": "dakahlia-song",
       "category": "government",
       "year": 2026,
-      "youtube": null,
       "featured": true,
-      "published": false,
+      "published": true,
       "title": {
         "en": "Ya Dakahlia — Governorate Song",
         "ar": "أغنية «يا دقهلية»"
@@ -282,16 +289,18 @@
         "ar": "محافظة الدقهلية"
       },
       "summary": {
-        "en": "Waiting for the YouTube link.",
-        "ar": "مستني رابط يوتيوب."
-      }
+        "en": "The song of Dakahlia Governorate, a tribute to its people, places and pride. Released for the governorate's national day, Mansoura 2026.",
+        "ar": "أغنية محافظة الدقهلية، تحية لناسها وأماكنها وتاريخها. اتعملت لعيد الدقهلية القومي، المنصورة 2026."
+      },
+      "drive": "1juA9gKHGznaK5kMtutcplrfgsVI3OJw7",
+      "thumbnail": "images/posters/dakahlia-song.webp",
+      "spotlight": true
     },
     {
       "id": "ibn-hagar-ad",
       "category": "commercial",
       "year": 2026,
-      "youtube": null,
-      "published": false,
+      "published": true,
       "title": {
         "en": "Ibn Hagar Al-Asqalani Foundation",
         "ar": "إعلان مؤسسة ابن حجر العسقلاني"
@@ -301,9 +310,11 @@
         "ar": "مؤسسة ابن حجر العسقلاني"
       },
       "summary": {
-        "en": "Waiting for the YouTube link and the client's approval.",
-        "ar": "مستني رابط يوتيوب وموافقة العميل."
-      }
+        "en": "A commercial for Ibn Hagar Al-Asqalani Foundation for law and legal consulting.",
+        "ar": "إعلان لمؤسسة ابن حجر العسقلاني للمحاماة والاستشارات القانونية."
+      },
+      "drive": "1k9x8y_6I6hXoNUqmCeRdh93y5ynlA0KT",
+      "thumbnail": "images/posters/ibn-hagar-ad.webp"
     },
     {
       "id": "mas-coolers",
@@ -414,6 +425,50 @@
       "client": "Track Auto Fix Shop"
     },
     {
+      "id": "dar-elsalam-umrah",
+      "category": "promo",
+      "video": "videos/dar-elsalam-umrah.mp4",
+      "thumbnail": "images/posters/dar-elsalam-umrah.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Umrah Trip — 5 November",
+        "ar": "رحلة عمرة 5 نوفمبر"
+      },
+      "client": {
+        "en": "Dar El Salam",
+        "ar": "دار السلام"
+      }
+    },
+    {
+      "id": "royal-center-promo",
+      "category": "promo",
+      "drive": "1b--kqw_aOV6iInSgY4jFpewyJ_fF_v1P",
+      "thumbnail": "images/posters/royal-center-promo.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Royal Center Dental Team",
+        "ar": "فريق Royal Center لطب الأسنان"
+      },
+      "client": "Royal Center",
+      "vertical": true
+    },
+    {
+      "id": "elora-clinic-promo",
+      "category": "promo",
+      "video": "videos/elora-clinic-promo.mp4",
+      "thumbnail": "images/posters/elora-clinic-promo.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Elora Clinics — Starts Your Glow",
+        "ar": "Elora Clinics… بداية إشراقتك"
+      },
+      "client": "Elora Clinics",
+      "vertical": true
+    },
+    {
       "id": "verde",
       "category": "promo",
       "youtube": "I6MbLcxFfqI",
@@ -459,6 +514,48 @@
         "en": "Serenity Dental Clinic",
         "ar": "عيادة سينيرتي"
       }
+    },
+    {
+      "id": "royal-dr-hafez",
+      "category": "medical",
+      "drive": "1MtzFxrB2VHWk6ER2y_7R2kw0lwscqqat",
+      "thumbnail": "images/posters/royal-dr-hafez.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Prof. Dr. Ahmed Hafez",
+        "ar": "أ.د. أحمد حافظ"
+      },
+      "client": "Royal Center",
+      "vertical": true
+    },
+    {
+      "id": "whitebright-implants",
+      "category": "medical",
+      "drive": "1h68TLjopLVDR39uKgpIRUHFr4Rs8VR6F",
+      "thumbnail": "images/posters/whitebright-implants.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Dental Implants Explained",
+        "ar": "زراعة الأسنان مش مجرد زراعة"
+      },
+      "client": "White Bright",
+      "vertical": true
+    },
+    {
+      "id": "elora-nad",
+      "category": "medical",
+      "drive": "18-5SPzN63nEsFiXGmkhCyoGNbfT_GCYR",
+      "thumbnail": "images/posters/elora-nad.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "What is NAD+? with Dr. Ahmed Nagy",
+        "ar": "يعني إيه NAD+؟ مع د. أحمد ناجي"
+      },
+      "client": "Elora Clinics",
+      "vertical": true
     },
     {
       "id": "mosaad-veneers",
@@ -870,6 +967,20 @@
         "ar": "آي وود"
       },
       "checkTitle": true
+    },
+    {
+      "id": "aquaturk-comparison",
+      "category": "ugc",
+      "drive": "1QGK2sT7kkwawfiXdKvWkXtbqsqni06Bp",
+      "thumbnail": "images/posters/aquaturk-comparison.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Water Filter Comparison",
+        "ar": "مقارنة فلاتر المياه"
+      },
+      "client": "Aquaturk",
+      "vertical": true
     },
     {
       "id": "canva-u4",
@@ -1314,6 +1425,7 @@
     },
     {
       "festival": "Zlatý Voči — International Film Festival of Audiovisual Theory Students",
+      "short": "Zlatý Voči",
       "result": {
         "en": "Selected",
         "ar": "اختيار رسمي"
