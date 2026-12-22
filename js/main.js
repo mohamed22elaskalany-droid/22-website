@@ -78,10 +78,31 @@ const srcAttr = (p) => p.youtube ? `data-video="${esc(p.youtube)}"` : p.drive ? 
 const driveEmbed = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
 const thumb = (p) => p.thumbnail || `https://img.youtube.com/vi/${p.youtube}/hqdefault.jpg`;
 
+// "added" (YYYY-MM-DD) marks recent work: it gets a New badge for 90 days and goes first on the home page.
+const NEW_DAYS = 90;
+const isNew = (p) => p.added && (Date.now() - Date.parse(p.added)) / 864e5 < NEW_DAYS;
+
+// Newest first; within the same date, alternate categories so the grid shows a mix.
+function newestFirst(list) {
+  const groups = new Map();
+  [...list].sort((a, b) => (b.added || "").localeCompare(a.added || "")).forEach((p) => {
+    const key = (p.added || "") + "|" + p.category;
+    groups.has(key) || groups.set(key, []);
+    groups.get(key).push(p);
+  });
+  const byDate = new Map();
+  for (const [key, g] of groups) { const day = key.split("|")[0]; byDate.has(day) || byDate.set(day, []); byDate.get(day).push(g); }
+  const out = [];
+  for (const gs of byDate.values()) {
+    for (let i = 0; gs.some((g) => g[i]); i++) gs.forEach((g) => g[i] && out.push(g[i]));
+  }
+  return out;
+}
+
 function card(p, withSummary) {
   return `
     <button class="card" ${srcAttr(p)}${p.vertical ? " data-vertical" : ""} data-title="${esc(t(p.title))}">
-      <div class="thumb"><img src="${esc(thumb(p))}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div>
+      <div class="thumb"><img src="${esc(thumb(p))}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>${isNew(p) ? `<span class="badge-new">${esc(ui("new"))}</span>` : ""}</div>
       <div class="card-body">
         <div class="card-cat">${esc(cats()[p.category])}</div>
         <div class="card-title">${esc(t(p.title))}</div>
@@ -199,8 +220,13 @@ function home() {
     if (v) v.addEventListener("play", () => (b.hidden = true));
   }
   document.getElementById("featured-list").innerHTML = ps.filter((p) => p.featured && !p.spotlight).map((p) => card(p, true)).join("");
-  // one project from each category, so the home page shows the range of work
-  const latest = DATA.categories.map((c) => ps.find((p) => !p.featured && p.category === c.id)).filter(Boolean).slice(0, 6);
+  // newest work first, then one project from each remaining category so the range of work still shows
+  const fresh = newestFirst(ps.filter((p) => p.added && !p.featured && !p.spotlight));
+  const rest = DATA.categories.map((c) => ps.find((p) => !p.added && !p.featured && p.category === c.id)).filter(Boolean);
+  // at most 2 from one category, so one big campaign doesn't fill the grid
+  const count = {};
+  const mixed = fresh.filter((p) => (count[p.category] = (count[p.category] || 0) + 1) <= 2);
+  const latest = [...mixed, ...rest, ...fresh.filter((p) => !mixed.includes(p))].slice(0, 8);
   document.getElementById("latest-grid").innerHTML = latest.map((p) => card(p)).join("");
 
   document.getElementById("services-list").innerHTML = DATA.services.map((s) => `<li>${esc(t(s))}</li>`).join("");
@@ -240,6 +266,34 @@ function work() {
     render(b.dataset.cat);
   });
   render(used.some((c) => c.id === start) ? start : "all");
+  scroller(filters);
+}
+
+// Horizontal chip bar on phones: arrows and edge fades show where more chips are hidden.
+function scroller(bar) {
+  const wrap = document.createElement("div");
+  wrap.className = "filters-wrap";
+  bar.before(wrap);
+  wrap.innerHTML = `<button class="filters-arrow left" type="button" dir="ltr" aria-label="Scroll left">‹</button><button class="filters-arrow right" type="button" dir="ltr" aria-label="Scroll right">›</button>`;
+  wrap.insertBefore(bar, wrap.lastChild);
+  const update = () => {
+    const max = bar.scrollWidth - bar.clientWidth;
+    const pos = Math.abs(bar.scrollLeft); // RTL scrollLeft is negative
+    const rtl = getComputedStyle(bar).direction === "rtl";
+    const atStart = pos <= 2, atEnd = pos >= max - 2;
+    const scrolls = max > 2;
+    wrap.classList.toggle("more-left", scrolls && (rtl ? !atEnd : !atStart));
+    wrap.classList.toggle("more-right", scrolls && (rtl ? !atStart : !atEnd));
+  };
+  wrap.addEventListener("click", (e) => {
+    const a = e.target.closest(".filters-arrow"); if (!a) return;
+    bar.scrollBy({ left: (a.classList.contains("left") ? -1 : 1) * bar.clientWidth * 0.7, behavior: "smooth" });
+  });
+  bar.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  const sel = bar.querySelector('[aria-selected="true"]');
+  if (sel) { const r = sel.getBoundingClientRect(), b = bar.getBoundingClientRect(); bar.scrollLeft += r.left - b.left - (b.width - r.width) / 2; }
+  update();
 }
 
 // ---------- galleries ----------
