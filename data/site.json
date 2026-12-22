@@ -184,6 +184,13 @@
       }
     },
     {
+      "id": "ai",
+      "name": {
+        "en": "AI Videos",
+        "ar": "فيديوهات بالذكاء الاصطناعي"
+      }
+    },
+    {
       "id": "promo",
       "name": {
         "en": "Promo Videos",
@@ -297,6 +304,44 @@
       "spotlight": true
     },
     {
+      "id": "aquaturk-mothers-day-ai",
+      "category": "ai",
+      "video": "videos/aquaturk-mothers-day-ai.mp4",
+      "thumbnail": "images/posters/aquaturk-mothers-day-ai.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Mother's Day — AI Film",
+        "ar": "عيد الأم — فيلم بالذكاء الاصطناعي"
+      },
+      "client": "Aquaturk",
+      "vertical": true,
+      "summary": {
+        "en": "A Mother's Day film made entirely with AI.",
+        "ar": "فيلم عيد الأم معمول بالكامل بالذكاء الاصطناعي."
+      }
+    },
+    {
+      "id": "ibn-hagar-ai-film",
+      "category": "ai",
+      "video": "videos/ibn-hagar-ai-film.mp4",
+      "thumbnail": "images/posters/ibn-hagar-ai-film.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Ibn Hagar Al-Asqalani — AI Film",
+        "ar": "ابن حجر العسقلاني — فيلم بالذكاء الاصطناعي"
+      },
+      "client": {
+        "en": "Ibn Hagar Al-Asqalani Foundation",
+        "ar": "مؤسسة ابن حجر العسقلاني"
+      },
+      "summary": {
+        "en": "A historical film made entirely with AI.",
+        "ar": "فيلم تاريخي معمول بالكامل بالذكاء الاصطناعي."
+      }
+    },
+    {
       "id": "ibn-hagar-ad",
       "category": "commercial",
       "year": 2026,
@@ -315,6 +360,72 @@
       },
       "video": "videos/ibn-hagar-ad.mp4",
       "thumbnail": "images/posters/ibn-hagar-ad.webp"
+    },
+    {
+      "id": "aquaturk-postponers-offer",
+      "category": "commercial",
+      "video": "videos/aquaturk-postponers-offer.mp4",
+      "thumbnail": "images/posters/aquaturk-postponers-offer.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "The Procrastinators' Offer",
+        "ar": "عرض المؤجلين"
+      },
+      "client": "Aquaturk",
+      "vertical": true
+    },
+    {
+      "id": "aquaturk-maintenance-cables",
+      "category": "commercial",
+      "video": "videos/aquaturk-maintenance-cables.mp4",
+      "thumbnail": "images/posters/aquaturk-maintenance-cables.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Maintenance Campaign — The Cables",
+        "ar": "كامبين الصيانة — الكابلز"
+      },
+      "client": "Aquaturk"
+    },
+    {
+      "id": "aquaturk-maintenance-face",
+      "category": "commercial",
+      "video": "videos/aquaturk-maintenance-face.mp4",
+      "thumbnail": "images/posters/aquaturk-maintenance-face.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Maintenance Campaign — My Face Needs Fixing",
+        "ar": "كامبين الصيانة — وشي محتاج تعديل"
+      },
+      "client": "Aquaturk"
+    },
+    {
+      "id": "aquaturk-maintenance-car",
+      "category": "commercial",
+      "video": "videos/aquaturk-maintenance-car.mp4",
+      "thumbnail": "images/posters/aquaturk-maintenance-car.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Maintenance Campaign — The Car",
+        "ar": "كامبين الصيانة — العربية"
+      },
+      "client": "Aquaturk"
+    },
+    {
+      "id": "aquaturk-maintenance-technician",
+      "category": "commercial",
+      "video": "videos/aquaturk-maintenance-technician.mp4",
+      "thumbnail": "images/posters/aquaturk-maintenance-technician.webp",
+      "published": true,
+      "featured": false,
+      "title": {
+        "en": "Maintenance Campaign — The Technician",
+        "ar": "كامبين الصيانة — الفني"
+      },
+      "client": "Aquaturk"
     },
     {
       "id": "mas-coolers",
