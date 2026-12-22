@@ -491,6 +491,31 @@
       "client": "Dr Simba"
     },
     {
+      "id": "aquaturk-mayto",
+      "category": "commercial",
+      "youtube": "Eo5s9mnQm-M",
+      "published": true,
+      "title": {
+        "en": "Mayto Turkish Filter",
+        "ar": "فلتر مايتو التركي"
+      },
+      "client": "Aquaturk"
+    },
+    {
+      "id": "elkhamisy-hayeish",
+      "category": "commercial",
+      "youtube": "EfvbijXSUss",
+      "published": true,
+      "title": {
+        "en": "Hay'eesh Yeftekerni — Ahmed Elkhamisy",
+        "ar": "هيعيش يفتكرني — أحمد الخميسي"
+      },
+      "client": {
+        "en": "Ahmed Elkhamisy",
+        "ar": "أحمد الخميسي"
+      }
+    },
+    {
       "id": "we-care-billboard",
       "category": "commercial",
       "youtube": "9f2g2UYPzJM",
