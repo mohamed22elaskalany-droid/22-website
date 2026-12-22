@@ -292,7 +292,7 @@
         "en": "The song of Dakahlia Governorate, a tribute to its people, places and pride. Released for the governorate's national day, Mansoura 2026.",
         "ar": "أغنية محافظة الدقهلية، تحية لناسها وأماكنها وتاريخها. اتعملت لعيد الدقهلية القومي، المنصورة 2026."
       },
-      "drive": "1juA9gKHGznaK5kMtutcplrfgsVI3OJw7",
+      "video": "videos/dakahlia-song.mp4",
       "thumbnail": "images/posters/dakahlia-song.webp",
       "spotlight": true
     },
@@ -313,7 +313,7 @@
         "en": "A commercial for Ibn Hagar Al-Asqalani Foundation for law and legal consulting.",
         "ar": "إعلان لمؤسسة ابن حجر العسقلاني للمحاماة والاستشارات القانونية."
       },
-      "drive": "1k9x8y_6I6hXoNUqmCeRdh93y5ynlA0KT",
+      "video": "videos/ibn-hagar-ad.mp4",
       "thumbnail": "images/posters/ibn-hagar-ad.webp"
     },
     {
@@ -443,7 +443,7 @@
     {
       "id": "royal-center-promo",
       "category": "promo",
-      "drive": "1b--kqw_aOV6iInSgY4jFpewyJ_fF_v1P",
+      "video": "videos/royal-center-promo.mp4",
       "thumbnail": "images/posters/royal-center-promo.webp",
       "published": true,
       "featured": false,
@@ -518,7 +518,7 @@
     {
       "id": "royal-dr-hafez",
       "category": "medical",
-      "drive": "1MtzFxrB2VHWk6ER2y_7R2kw0lwscqqat",
+      "video": "videos/royal-dr-hafez.mp4",
       "thumbnail": "images/posters/royal-dr-hafez.webp",
       "published": true,
       "featured": false,
@@ -532,7 +532,7 @@
     {
       "id": "whitebright-implants",
       "category": "medical",
-      "drive": "1h68TLjopLVDR39uKgpIRUHFr4Rs8VR6F",
+      "video": "videos/whitebright-implants.mp4",
       "thumbnail": "images/posters/whitebright-implants.webp",
       "published": true,
       "featured": false,
@@ -546,7 +546,7 @@
     {
       "id": "elora-nad",
       "category": "medical",
-      "drive": "18-5SPzN63nEsFiXGmkhCyoGNbfT_GCYR",
+      "video": "videos/elora-nad.mp4",
       "thumbnail": "images/posters/elora-nad.webp",
       "published": true,
       "featured": false,
@@ -971,7 +971,7 @@
     {
       "id": "aquaturk-comparison",
       "category": "ugc",
-      "drive": "1QGK2sT7kkwawfiXdKvWkXtbqsqni06Bp",
+      "video": "videos/aquaturk-comparison.mp4",
       "thumbnail": "images/posters/aquaturk-comparison.webp",
       "published": true,
       "featured": false,
