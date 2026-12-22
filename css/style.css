@@ -186,6 +186,13 @@ dialog[open] { overflow: visible; }
   text-shadow: 0 0 30px #f0a83a88; direction: ltr; font-family: "Archivo Black", sans-serif; }
 .iris { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+/* logo */
+.brand { display: inline-flex; align-items: center; gap: 10px; direction: ltr; }
+.brand img { height: 46px; width: auto; }
+.brand-text { font: 500 12px/1.05 var(--body); letter-spacing: 2.5px; color: #e9e9e9; border-inline-start: 1px solid #444; padding-inline-start: 10px; }
+.lens-core { width: 54%; height: auto; margin: auto; inset: 0; filter: drop-shadow(0 0 14px #f0a83a66); }
+.foot-logo { display: block; height: 74px; width: auto; margin: 0 auto 14px; opacity: .9; }
+
 /* local video files */
 #player-video { display: none; position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
 #player.is-file iframe { display: none; }

@@ -14,7 +14,7 @@ function header() {
   const here = (p) => (PAGE === p ? ' aria-current="page"' : "");
   const other = LANG === "ar" ? "en" : "ar";
   document.getElementById("site-header").innerHTML = `
-    <a class="brand" href="index.html"><span class="brand-num">22</span> Media House</a>
+    <a class="brand" href="index.html" aria-label="Twenty Two Media House"><img src="images/logo-mark.png" alt="" width="50" height="46"><span class="brand-text">MEDIA<br>HOUSE</span></a>
     <div class="nav-right">
       <nav class="links" id="nav-links">
         <a href="work.html"${here("work")}>${esc(ui("work"))}</a>
@@ -35,7 +35,7 @@ function header() {
 function footer() {
   const c = DATA.company.contact;
   document.getElementById("site-footer").innerHTML =
-    `<span>© ${new Date().getFullYear()} ${esc(ui("rights"))} · ${esc(t(DATA.company.city))}</span>`;
+    `<img class="foot-logo" src="images/logo.png" alt="Twenty Two Media House" width="70" height="91"><span>© ${new Date().getFullYear()} ${esc(ui("rights"))} · ${esc(t(DATA.company.city))}</span>`;
   document.body.insertAdjacentHTML("beforeend", `
     <a class="wa-float" href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">
       <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
@@ -123,7 +123,7 @@ function iris() {
       b.setAttribute("points", P.map((p) => p.map((n) => n.toFixed(2)).join(",")).join(" "));
     });
   };
-  const OPEN = R * 0.62;
+  const OPEN = R * 0.74;
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   draw(reduce ? OPEN : 0, 0);
@@ -143,7 +143,7 @@ function iris() {
     while (visibleNow) { await wait(3200); if (!visibleNow) break; await animate(OPEN, 0, 380); await wait(120); await animate(0, OPEN, 700); }
     await animate(OPEN, 0, 10); running = false;
   };
-  new IntersectionObserver(([e]) => { visibleNow = e.isIntersecting; if (visibleNow) loop(); }, { threshold: 0.5 }).observe(svg);
+  new IntersectionObserver(([e]) => { visibleNow = e.isIntersecting; if (visibleNow) loop(); }, { threshold: 0.35 }).observe(svg);
 }
 
 function home() {
